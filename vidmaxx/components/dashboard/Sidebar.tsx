@@ -69,10 +69,12 @@ export function DashboardSidebar() {
                 </Link>
 
                 <div className="px-3 mb-8">
-                    <Button className="w-full bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white shadow-md transition-all hover:scale-[1.02]">
-                        <Plus className="w-4 h-4 mr-2" />
-                        Create New Series
-                    </Button>
+                    <Link href="/dashboard/create">
+                        <Button className="w-full bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white shadow-md transition-all hover:scale-[1.02]">
+                            <Plus className="w-4 h-4 mr-2" />
+                            Create New Series
+                        </Button>
+                    </Link>
                 </div>
 
                 <div className="space-y-1">

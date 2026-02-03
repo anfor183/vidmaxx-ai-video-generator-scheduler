@@ -29,23 +29,23 @@ const features = [
 
 export default function Features() {
     return (
-        <section id="features" className="py-24 bg-black/50">
+        <section id="features" className="py-24 bg-zinc-50 dark:bg-black/50 transition-colors duration-300">
             <div className="container mx-auto px-4">
                 <div className="text-center mb-16">
-                    <h2 className="text-3xl md:text-4xl font-bold mb-4">Everything you need to <span className="text-indigo-500">go viral</span></h2>
-                    <p className="text-zinc-400 max-w-2xl mx-auto">
+                    <h2 className="text-3xl md:text-4xl font-bold mb-4 text-zinc-900 dark:text-white">Everything you need to <span className="text-indigo-500">go viral</span></h2>
+                    <p className="text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto">
                         Stop spending hours editing. Let our AI handle the creation and distribution while you focus on ideas.
                     </p>
                 </div>
 
                 <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
                     {features.map((feature, index) => (
-                        <div key={index} className="group p-6 rounded-2xl bg-zinc-900/50 border border-white/5 hover:border-white/10 hover:bg-zinc-900 transition-all duration-300">
+                        <div key={index} className="group p-6 rounded-2xl bg-white dark:bg-zinc-900/50 border border-zinc-200 dark:border-white/5 hover:border-zinc-300 dark:hover:border-white/10 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-all duration-300 shadow-sm hover:shadow-md">
                             <div className={`size-12 rounded-lg bg-gradient-to-br ${feature.gradient} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300`}>
                                 <feature.icon className="text-white size-6" />
                             </div>
-                            <h3 className="text-xl font-semibold mb-2 text-zinc-100">{feature.title}</h3>
-                            <p className="text-zinc-400 text-sm leading-relaxed">{feature.description}</p>
+                            <h3 className="text-xl font-semibold mb-2 text-zinc-900 dark:text-zinc-100">{feature.title}</h3>
+                            <p className="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed">{feature.description}</p>
                         </div>
                     ))}
                 </div>
