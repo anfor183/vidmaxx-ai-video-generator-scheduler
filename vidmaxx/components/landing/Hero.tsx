@@ -1,5 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Play } from "lucide-react";
+import { SignedIn, SignedOut, SignUpButton } from "@clerk/nextjs";
+import Link from "next/link";
 
 export default function Hero() {
     return (
@@ -25,9 +27,20 @@ export default function Hero() {
                 </p>
 
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                    <Button size="lg" className="h-12 px-8 text-lg bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 border-0 shadow-lg shadow-indigo-500/20">
-                        Start Generating Free <ArrowRight className="ml-2 size-5" />
-                    </Button>
+                    <SignedOut>
+                        <SignUpButton mode="modal">
+                            <Button size="lg" className="h-12 px-8 text-lg bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 border-0 shadow-lg shadow-indigo-500/20">
+                                Start Generating Free <ArrowRight className="ml-2 size-5" />
+                            </Button>
+                        </SignUpButton>
+                    </SignedOut>
+                    <SignedIn>
+                        <Link href="/dashboard">
+                            <Button size="lg" className="h-12 px-8 text-lg bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 border-0 shadow-lg shadow-indigo-500/20">
+                                Go to Dashboard <ArrowRight className="ml-2 size-5" />
+                            </Button>
+                        </Link>
+                    </SignedIn>
                     <Button size="lg" variant="outline" className="h-12 px-8 text-lg border-white/20 hover:bg-white/5 text-white">
                         <Play className="mr-2 size-5 fill-current" /> Watch Demo
                     </Button>
