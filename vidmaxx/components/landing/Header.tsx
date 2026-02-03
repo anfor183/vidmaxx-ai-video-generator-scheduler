@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { SignInButton, SignUpButton, SignedIn, SignedOut, UserButton } from "@clerk/nextjs";
 
 export default function Header() {
     return (
@@ -27,13 +28,23 @@ export default function Header() {
                     </Link>
                 </nav>
 
-                <div className="flex items-center gap-4">
-                    <Button variant="ghost" className="text-zinc-300 hover:text-white hover:bg-white/10">
-                        Sign In
-                    </Button>
-                    <Button className="bg-white text-black hover:bg-zinc-200">
-                        Get Started
-                    </Button>
+                <div className="flex gap-4">
+                    <SignedOut>
+                        <SignInButton mode="modal">
+                            <Button variant="outline" className="hidden md:inline-flex">
+                                Log in
+                            </Button>
+                        </SignInButton>
+                        <SignUpButton mode="modal">
+                            <Button>Get Started</Button>
+                        </SignUpButton>
+                    </SignedOut>
+                    <SignedIn>
+                        <Link href="/dashboard">
+                            <Button variant="outline" className="mr-2">Dashboard</Button>
+                        </Link>
+                        <UserButton />
+                    </SignedIn>
                 </div>
             </div>
         </header>
