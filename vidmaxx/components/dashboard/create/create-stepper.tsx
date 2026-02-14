@@ -9,10 +9,10 @@ interface CreateStepperProps {
 
 const steps = [
     { number: 1, title: "Niche" },
-    { number: 2, title: "Language" }, // "Language and Voice"
-    { number: 3, title: "Content" },
-    { number: 4, title: "Visuals" },
-    { number: 5, title: "Audio" },
+    { number: 2, title: "Language & Voice" },
+    { number: 3, title: "Video Style" },
+    { number: 4, title: "Background Music" },
+    { number: 5, title: "Sound Effects" },
     { number: 6, title: "Review" },
 ];
 

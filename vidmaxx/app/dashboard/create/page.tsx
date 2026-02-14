@@ -3,6 +3,9 @@
 import { useState } from "react";
 import { CreateStepper } from "@/components/dashboard/create/create-stepper";
 import { NicheSelection } from "@/components/dashboard/create/niche-selection";
+import { LanguageVoiceSelection } from "@/components/dashboard/create/language-voice-selection";
+import { VideoStyleSelection } from "@/components/dashboard/create/video-style-selection";
+import { BackgroundMusicSelection } from "@/components/dashboard/create/background-music-selection";
 
 export default function CreateSeriesPage() {
     const [step, setStep] = useState(1);
@@ -35,12 +38,24 @@ export default function CreateSeriesPage() {
                 <div className="mt-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
                     {step === 1 && <NicheSelection onNext={nextStep} />}
 
-                    {step > 1 && (
+                    {step === 2 && (
+                        <LanguageVoiceSelection onNext={nextStep} onBack={prevStep} />
+                    )}
+
+                    {step === 3 && (
+                        <VideoStyleSelection onNext={nextStep} onBack={prevStep} />
+                    )}
+
+                    {step === 4 && (
+                        <BackgroundMusicSelection onNext={nextStep} onBack={prevStep} />
+                    )}
+
+                    {step > 4 && (
                         <div className="flex flex-col items-center justify-center min-h-[400px] border-2 border-dashed rounded-xl bg-slate-50 dark:bg-slate-900/50">
                             <div className="text-center space-y-4">
                                 <h3 className="text-2xl font-semibold">Step {step} - Coming Soon</h3>
                                 <p className="text-muted-foreground">
-                                    We are currently implementing the Niche Selection flow first.
+                                    We are currently implementing the content generation flows.
                                 </p>
                                 <button
                                     onClick={prevStep}
